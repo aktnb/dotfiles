@@ -35,6 +35,9 @@ export ZENO_DISABLE_EXECUTE_CACHE_COMMAND=1
 
 eval "$(sheldon source)"
 
+# 既定の fg=8 は TokyoNight だと背景と同化するため明るめにする
+ZSH_AUTOSUGGEST_HIGHLIGHT_STYLE='fg=#737aa2'
+
 # ============================================================
 # Completion (compinit)
 # ============================================================
