@@ -1,0 +1,65 @@
+# herdr 設定（キー操作は config/tmux/tmux.conf に合わせる）
+# 既定値は `herdr --default-config` で確認できる
+
+onboarding = false
+
+[theme]
+# ホストターミナル（Ghostty）の配色に従う
+name = "terminal"
+
+[ui]
+prompt_new_tab_name = false
+
+[experimental]
+# 日本語入力中でも prefix の後のキーが効くように、prefix モードの間だけ英数に切り替える
+switch_ascii_input_source_in_prefix = true
+
+[keys]
+prefix = "ctrl+a"
+
+# 分割（Ghostty の Ctrl-d / Ctrl-Shift-d もこのキーを送る）
+split_vertical = "prefix+|"
+split_horizontal = "prefix+minus"
+
+# リサイズ（H/J/K/L）
+swap_pane_left = ""
+swap_pane_down = ""
+swap_pane_up = ""
+swap_pane_right = ""
+resize_mode = ""
+resize_pane_left = "prefix+shift+h"
+resize_pane_down = "prefix+shift+j"
+resize_pane_up = "prefix+shift+k"
+resize_pane_right = "prefix+shift+l"
+
+reload_config = "prefix+r"
+detach = ["prefix+d", "prefix+q"]
+
+# popup に g / e / s を使うため、既定の割り当てを移動する
+goto = "prefix+f"
+edit_scrollback = "prefix+shift+e"
+settings = "prefix+shift+s"
+
+[[keys.command]]
+key = "prefix+g"
+type = "popup"
+command = 'cd "$HERDR_ACTIVE_PANE_CWD" && exec lazygit'
+description = "lazygit"
+width = "90%"
+height = "90%"
+
+[[keys.command]]
+key = "prefix+e"
+type = "popup"
+command = 'cd "$HERDR_ACTIVE_PANE_CWD" && exec nvim'
+description = "nvim"
+width = "90%"
+height = "90%"
+
+[[keys.command]]
+key = "prefix+s"
+type = "popup"
+command = 'cd "$HERDR_ACTIVE_PANE_CWD" && exec "${SHELL:-zsh}"'
+description = "scratch shell"
+width = "80%"
+height = "80%"
