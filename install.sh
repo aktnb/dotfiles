@@ -89,6 +89,11 @@ setup_symlinks() {
         link "$DOTFILES_DIR/config/tmux" "$HOME/.config/tmux"
     fi
 
+    # ~/.config/herdr にはログやセッションが書かれるため、ファイル単位でリンク
+    if [[ -f "$DOTFILES_DIR/config/herdr/config.toml" ]]; then
+        link "$DOTFILES_DIR/config/herdr/config.toml" "$HOME/.config/herdr/config.toml"
+    fi
+
     if [[ -f "$DOTFILES_DIR/config/lazygit/config.yml" ]]; then
         link "$DOTFILES_DIR/config/lazygit/config.yml" "$HOME/.config/lazygit/config.yml"
     fi

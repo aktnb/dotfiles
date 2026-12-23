@@ -13,7 +13,9 @@ fi
 # （sheldon/p10k/zeno等）は tmux 内の1回だけで済む。ここより後ろに
 # 置くと、tmux に入る前の使い捨てシェルでも全プラグインをロードして
 # しまい、起動コストが実質2倍になる。
-if command -v tmux >/dev/null 2>&1 && [[ -z "$TMUX" ]]; then
+#
+# herdr のペイン内（HERDR_ENV=1）では tmux を入れ子にしない。
+if command -v tmux >/dev/null 2>&1 && [[ -z "$TMUX" && "$HERDR_ENV" != 1 ]]; then
   exec tmux new-session -A -s "${TERM_PROGRAM:-main}"
 fi
 

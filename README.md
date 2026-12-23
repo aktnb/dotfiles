@@ -43,6 +43,7 @@ cd ~/dotfiles
 | `config/tmux/` | `~/.config/tmux` |
 | `config/ghostty/config` | `~/.config/ghostty/config` |
 | `config/lazygit/config.yml` | `~/.config/lazygit/config.yml` |
+| `config/herdr/config.toml` | `~/.config/herdr/config.toml` |
 | `config/git/ignore` | `~/.config/git/ignore` |
 
 `config/zeno/config.yml` が存在する場合も `~/.config/zeno/config.yml` へリンクしますが、現在このファイルはリポジトリに含まれていません。
@@ -102,7 +103,7 @@ sheldon は Powerlevel10k、zsh-completions、zsh-autosuggestions、zeno.zsh、f
 
 | 種別 | パッケージ |
 | --- | --- |
-| CLI | zsh、git、lazygit、fzf、sheldon、deno、tmux |
+| CLI | zsh、git、lazygit、fzf、sheldon、deno、tmux、herdr |
 | GUI | Ghostty、Raycast |
 | フォント | Meslo LG Nerd Font（`font-meslo-lg-nerd-font`） |
 
@@ -117,6 +118,12 @@ Ghostty は TokyoNight テーマと MesloLGS NF フォントを使用します�
 lazygit では files コンテキストの `Ctrl-c` で、コミット種別・スコープ・メッセージ・絵文字を指定してコミットできます。
 
 詳細は [tmux 設定](./config/tmux/README.md) と [キーバインド一覧](./docs/keybind.md) を参照してください。
+
+## herdr（お試し）
+
+[herdr](https://herdr.dev/) は AI コーディングエージェント向けのターミナルマルチプレクサです。普段は tmux を使い、`hd` を実行したときだけ herdr に切り替えます。`prefix + d` で herdr を抜けると tmux に戻ります。
+
+キー操作は `config/herdr/config.toml` で tmux に合わせています（`prefix + u` のペイン結合は未対応）。
 
 ## Neovim 設定
 

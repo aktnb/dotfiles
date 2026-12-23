@@ -5,6 +5,7 @@ brew "fzf"
 brew "sheldon"
 brew "deno"
 brew "tmux"
+brew "herdr"
 
 cask "ghostty"
 cask "raycast"
