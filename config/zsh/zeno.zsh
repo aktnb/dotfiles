@@ -28,6 +28,31 @@ if [[ -n $ZENO_LOADED ]]; then
 
     bindkey '^r' zeno-smart-history-selection
 
+    # zeno-client は応答を `cat` で無期限に待つため、サーバーが無応答だと
+    # chpwd/precmd フックでシェルが固まる。2秒でタイムアウトさせる。
+    zmodload zsh/system zsh/net/socket 2>/dev/null
+    function zeno-client() {
+        local REPLY buf
+        local -i fd
+        local -a args
+        zsocket ${ZENO_SOCK} >/dev/null 2>&1 || return 1
+        fd=$REPLY
+        args=( "${@//\\/\\\\}" )
+        args=( "${(@)args//$'\n'/\\n}" )
+        args=( "${(@)args//\"/\\\"}" )
+        args=( "\"${(@)^args}\"" )
+        printf '{"args":[%s]}' "${(j:,:)args}" >&$fd
+        local -i rc
+        while true; do
+            sysread -t 2 -i $fd buf
+            rc=$?
+            (( rc == 0 )) || break
+            printf '%s' "$buf"
+        done
+        exec {fd}>&-
+        (( rc == 5 ))  # 5=EOF 正常終了 / 4=タイムアウト
+    }
+
     # tmux セッション名を保持したまま ghq-cd する
     function _zeno_ghq_cd_preserve_session() {
         local session_name

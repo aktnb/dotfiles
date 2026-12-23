@@ -33,6 +33,11 @@ fi
 # 実行する。
 export ZENO_DISABLE_EXECUTE_CACHE_COMMAND=1
 
+# zeno の ZENO_SOCK / ZENO_PID は export されるため、子シェル（Claude Code の
+# Bash ツール、nvim の terminal 等）が親シェルのサーバーを共有し、子の終了時に
+# zshexit フックが親のサーバーを kill してしまう。継承分を捨ててシェルごとに独立させる。
+unset ZENO_SOCK ZENO_PID
+
 eval "$(sheldon source)"
 
 # 既定の fg=8 は TokyoNight だと背景と同化するため明るめにする
